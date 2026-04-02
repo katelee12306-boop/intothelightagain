@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Inter:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Ma+Shan+Zheng&family=Bebas+Neue&family=Anton&family=Special+Elite&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    --primary: 0 75% 45%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 90%;
+    --secondary-foreground: 0 0% 20%;
+
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 0% 92%;
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 82%;
+    --input: 0 0% 82%;
+    --ring: 0 75% 45%;
+
+    --radius: 0rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 8%;
+    --sidebar-primary: 0 75% 45%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 92%;
+    --sidebar-accent-foreground: 0 0% 8%;
+    --sidebar-border: 0 0% 82%;
+    --sidebar-ring: 0 75% 45%;
+
+    --blood: 0 75% 45%;
+    --ash: 0 0% 45%;
+    --bone: 40 30% 93%;
+    --void: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'EB Garamond', serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'UnifrakturMaguntia', cursive;
+  }
+}
+
+@layer utilities {
+  .font-gothic {
+    font-family: 'UnifrakturMaguntia', cursive;
+  }
+
+  .font-serif {
+    font-family: 'EB Garamond', serif;
+  }
+
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-zine {
+    font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+    font-weight: 400;
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 20px hsl(0 75% 45% / 0.3), 0 0 60px hsl(0 75% 45% / 0.1);
+  }
+
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* CD wall scrolling animation */
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes scroll-right {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
+  .animate-scroll-left {
+    animation: scroll-left 30s linear infinite;
+  }
+
+  .animate-scroll-left:hover {
+    animation-play-state: paused;
+  }
+
+  .animate-scroll-right {
+    animation: scroll-right 30s linear infinite;
+  }
+
+  .animate-scroll-right:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll-up {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+  }
+
+  .animate-scroll-up {
+    animation: scroll-up 25s linear infinite;
+  }
+
+  .animate-scroll-up:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes title-flicker {
+    0%, 100% { opacity: 1; text-shadow: 0 0 0 transparent; }
+    5% { opacity: 0.8; text-shadow: 0 0 30px hsl(0 75% 45% / 0.4), 0 0 60px hsl(0 75% 45% / 0.15); }
+    10% { opacity: 1; text-shadow: 0 0 0 transparent; }
+    15% { opacity: 0.9; text-shadow: 0 0 20px hsl(0 75% 45% / 0.3); }
+    20% { opacity: 1; text-shadow: 0 0 0 transparent; }
+    70% { opacity: 1; text-shadow: 0 0 0 transparent; }
+    72% { opacity: 0.7; text-shadow: 0 0 40px hsl(0 75% 45% / 0.5), -2px 0 hsl(0 75% 45% / 0.2); }
+    73% { opacity: 1; text-shadow: 2px 0 hsl(0 75% 45% / 0.1); }
+    74% { opacity: 0.85; text-shadow: 0 0 20px hsl(0 75% 45% / 0.3); }
+    75% { opacity: 1; text-shadow: 0 0 0 transparent; }
+  }
+
+  .animate-title-flicker {
+    animation: title-flicker 8s ease-in-out infinite;
+  }
+}
